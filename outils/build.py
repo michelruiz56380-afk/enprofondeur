@@ -181,7 +181,8 @@ index = head('En Profondeur — Coaching avec Grégory Ortiz',
       <article class="need reveal"><span class="n">01</span><h3>Vous traversez une mauvaise passe</h3><p>Le professionnel, le personnel et le relationnel s’emmêlent, et vous ne savez plus par où commencer.</p></article>
       <article class="need reveal"><span class="n">02</span><h3>Le stress s’est installé dans votre corps</h3><p>Tensions, souffle court, nuits agitées : vous voulez reprendre le contrôle de vos émotions.</p></article>
       <article class="need reveal"><span class="n">03</span><h3>Vous voulez changer de cap</h3><p>Reconversion, nouveau projet, décision importante : vous avez besoin d’y voir clair et d’oser.</p></article>
-      <article class="need reveal"><span class="n">04</span><h3>Vous visez une performance</h3><p>Ironman, boxe, compétition, mer : vous voulez progresser en gardant la tête froide.</p></article>
+      <article class="need reveal"><span class="n">04</span><h3>Vous visez un objectif</h3><p>Sportif, professionnel ou dans n’importe quel domaine : vous voulez l’atteindre en gardant la tête froide.</p></article>
+      <article class="need reveal"><span class="n">05</span><h3>Vous allez très bien… et voulez aller mieux</h3><p>Tout va bien, mais vous sentez que vous pouvez aller plus loin : toucher l’excellence.</p></article>
     </div>
   </section>
 
@@ -218,7 +219,7 @@ index = head('En Profondeur — Coaching avec Grégory Ortiz',
       <div class="collage reveal">
         <figure class="c1" data-speed=".06"><img src="img/mer.webp" alt="Grégory en mer, en combinaison" loading="lazy"></figure>
         <figure class="c2" data-speed="-.05"><img src="img/noir-blanc.webp" alt="Portrait noir et blanc de Grégory" loading="lazy"></figure>
-        <figure class="c3" data-speed=".12"><img src="img/bienvenue.webp" alt="Panneau Bienvenue en forme de poisson" loading="lazy"></figure>
+        <figure class="c3" data-speed=".12"><img src="img/respiration-diaphragme.webp" alt="Grégory assis face à la mer, diaphragme rentré, en exercice de respiration" loading="lazy"></figure>
       </div>
     </div>
     <div class="facts">
@@ -226,7 +227,7 @@ index = head('En Profondeur — Coaching avec Grégory Ortiz',
       <div class="fact reveal"><b>3</b><span>Championnats du monde de pêche sous-marine</span></div>
       <div class="fact reveal"><b>18 ans</b><span>Plus jeune moniteur de pêche sous-marine de France</span></div>
       <div class="fact reveal"><b>BPJEPS</b><span>Plongée sans scaphandre</span></div>
-      <div class="fact reveal"><b>PNL</b><span>Coaching et programmation neuro-linguistique</span></div>
+      <div class="fact reveal"><b>PNL</b><span>Maître praticien en programmation neuro-linguistique</span></div>
       <div class="fact reveal"><b>Engagé</b><span>Initiation d’enfants malades à l’apnée, sensibilisation à l’écologie marine</span></div>
     </div>
   </section>
@@ -247,6 +248,7 @@ index = head('En Profondeur — Coaching avec Grégory Ortiz',
   <section id="accompagnements">
     <p class="eyebrow reveal">Les programmes</p>
     <h2 class="reveal">Un accompagnement <em>sur mesure</em></h2>
+    <p class="visio reveal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>Tous mes coachings se font en visio</p>
     <div class="main-offers">
       <article class="offer reveal">
         <h3>Coaching de vie</h3>
@@ -263,9 +265,10 @@ index = head('En Profondeur — Coaching avec Grégory Ortiz',
         <p>Un coaching ancré dans le réel, issu de l’expérience de l’apnée, pas d’une théorie abstraite.</p>
         <ul class="grow">
           <li>Reprendre le contrôle émotionnel</li>
-          <li>Idéal pour les personnes stressées</li>
+          <li>Reprendre prise sur sa vie !</li>
+          <li>Plus d’1 h de coaching + un enregistrement personnalisé, en écoute illimitée</li>
         </ul>
-        <div class="price"><div><b>200 €</b> <span>/ séance d’1 h</span><span class="cfp">24 000 CFP</span></div><a class="btn teal small" href="#contact">Réserver</a></div>
+        <div class="price"><div><b>200 €</b> <span>/ séance de plus d’1 h</span><span class="cfp">24 000 CFP</span></div><a class="btn teal small" href="#contact">Réserver</a></div>
       </article>
     </div>
     <div class="other reveal">
@@ -275,8 +278,8 @@ index = head('En Profondeur — Coaching avec Grégory Ortiz',
         <a class="row" href="coaching.html#coaching-sportif"><b>Coaching sportif</b><span>Boxe, Ironman et autres disciplines</span><em>150 €<small>18 000 CFP</small></em></a>
         <a class="row" href="coaching.html#coaching-peche"><b>Pêche sous-marine</b><span>Tous niveaux, technique et sécurité</span><em>150 €<small>18 000 CFP</small></em></a>
         <a class="row" href="coaching.html#coaching-apnee"><b>Apnée</b><span>Capacité pulmonaire, endurance, sécurité</span><em>150 €<small>18 000 CFP</small></em></a>
-        <a class="row" href="coaching.html#coaching-profondeur"><b>Gagner en profondeur</b><span>Séance d’1 h 30</span><em>150 €<small>18 000 CFP</small></em></a>
-        <a class="row" href="coaching.html#coaching-securite"><b>Sécurité</b><span>Bonnes pratiques sous l’eau · 1 h 30</span><em>150 €<small>18 000 CFP</small></em></a>
+        <a class="row" href="coaching.html#coaching-profondeur"><b>Gagner en profondeur</b><span>Séance d’1 h</span><em>150 €<small>18 000 CFP</small></em></a>
+        <a class="row" href="coaching.html#coaching-securite"><b>Sécurité</b><span>Bonnes pratiques sous l’eau · 1 h</span><em>150 €<small>18 000 CFP</small></em></a>
       </div>
     </div>
     <a class="more reveal" href="coaching.html">Voir le détail des coachings →</a>
@@ -307,13 +310,33 @@ about = head('Qui suis-je ? — Grégory Ortiz · En Profondeur',
         <h1 class="emerge">Grégory <em>Ortiz</em></h1>
         <p class="intro reveal">Je suis Grégory Ortiz, enfant des montagnes grenobloises, dont le cœur a été capturé par l’appel du grand large. Ma passion pour l’apnée et la pêche sous-marine a été inspirée par les exploits de Jacques Mayol et immortalisée par le cinéma. Je suis devenu compétiteur, formateur, et même pêcheur professionnel, toujours en quête d’harmonie avec la mer.</p>
         <p class="lead reveal" style="margin-top:16px">À travers l’enseignement, j’ai partagé mon savoir et ma passion pour l’apnée, en prenant soin de véhiculer les valeurs d’écologie et de respect de la nature. Mon parcours est un témoignage vivant de la manière dont une passion peut guider une vie et inspirer les autres.</p>
-        <div class="facts about-facts">
-          <div class="fact reveal"><b>40 ans</b><span>De passion pour l’apnée et la mer</span></div>
-          <div class="fact reveal"><b>3</b><span>Championnats du monde de pêche sous-marine</span></div>
-          <div class="fact reveal"><b>18 ans</b><span>Plus jeune moniteur de pêche sous-marine de France</span></div>
-        </div>
+        <ul class="creds reveal">
+          <li>Bac maths / philo</li>
+          <li>Niveau DEUG STAPS</li>
+          <li>Certifié PNL maître praticien avec Paul Pyronnet</li>
+          <li>Certifié Lionel Calderini</li>
+        </ul>
       </div>
       <div class="portrait-card reveal"><img src="img/sourire.webp" alt="Grégory Ortiz, souriant" width="370" height="370"></div>
+    </div>
+  </section>
+
+  <section class="reperes">
+    <p class="eyebrow reveal">Parcours d’athlète</p>
+    <h2 class="reveal">Quelques <em>repères</em></h2>
+    <div class="rp-grid">
+      <div class="rp reveal"><b>40 ans</b><span>de passion pour l’apnée et la mer</span></div>
+      <div class="rp reveal"><b>3</b><span>championnats du monde de pêche sous-marine</span></div>
+      <div class="rp reveal"><b>18 ans</b><span>plus jeune moniteur de pêche sous-marine de France</span></div>
+      <div class="rp reveal"><b>7 min 12 s</b><span>d’apnée statique</span></div>
+      <div class="rp reveal"><b>19 × 4 min</b><span>apnées consécutives, avec 45 s de récupération</span></div>
+      <div class="rp reveal"><b>−62 m</b><span>un des pêcheurs sous-marins les plus profonds au monde : capture d’un poisson à 62 m, la hauteur d’un immeuble de 24 étages</span></div>
+    </div>
+    <div class="rp-list">
+      <div class="rp-item reveal"><b>Haut niveau</b><span>Athlète inscrit sur la liste ministérielle des sportifs de haut niveau</span></div>
+      <div class="rp-item reveal"><b>Bataillon de Joinville</b><span>Service militaire au sein du bataillon des sportifs d’élite</span></div>
+      <div class="rp-item reveal"><b>Funambule de l’océan</b><span>Pêche dans les coursives obscures des épaves du Débarquement, en Normandie</span></div>
+      <div class="rp-item reveal"><b>Spéléo sous-marine</b><span>Pêche sous-marine ultra-engagée dans des grottes, véritables labyrinthes</span></div>
     </div>
   </section>
 
@@ -328,7 +351,7 @@ about = head('Qui suis-je ? — Grégory Ortiz · En Profondeur',
     </article>
 
     <article class="chapter reveal">
-      <div class="mark">16 – 18 ans<small>La compétition</small></div>
+      <div class="mark">16 – 36 ans<small>La compétition</small></div>
       <div>
         <p>À 16 ans, je commençais déjà à me distinguer dans les compétitions de pêche sous-marine et à 18 ans, je devenais le plus jeune moniteur de cette discipline en France. Ma vie était rythmée par l’eau, par la profondeur et par un engagement sans faille envers la discipline qui définissait mon existence.</p>
         <div class="photo"><img src="img/mer.webp" alt="Grégory en mer, en combinaison d'apnée" loading="lazy"></div>
@@ -338,7 +361,8 @@ about = head('Qui suis-je ? — Grégory Ortiz · En Profondeur',
     <article class="chapter reveal">
       <div class="mark">Transmettre<small>L’enseignement</small></div>
       <div>
-        <p>Enseigner l’apnée au sein de ma fédération est devenu une seconde nature pour moi. J’ai investi dans cette passion en participant activement à des groupes de réflexion, surtout après le succès populaire du « Grand Bleu ». J’ai œuvré à développer un tronc commun en poche pour les brevets d’État de pêche sous-marine et d’apnée.</p>
+        <p>Enseigner l’apnée au sein de ma fédération est devenu une seconde nature pour moi. J’ai investi dans cette passion en participant activement à des groupes de réflexion, surtout après le succès populaire du « Grand Bleu ».</p>
+        <ul class="diplomas"><li>BPJEPS</li><li>Instructeur CMAS</li><li>Instructeur AIDA</li><li>Instructeur PADI</li></ul>
         <div class="photo"><img src="img/enfant-apnee.webp" alt="Grégory dans l'eau avec un jeune élève équipé de brassards" loading="lazy"></div>
       </div>
     </article>
@@ -346,14 +370,14 @@ about = head('Qui suis-je ? — Grégory Ortiz · En Profondeur',
     <article class="chapter reveal">
       <div class="mark">2350 m<small>Deux mondes</small></div>
       <div>
-        <p>Ma passion pour l’apnée ne se limitait pas aux bassins de compétition. Je l’ai emportée avec moi sur les pistes enneigées, en donnant des cours dans une piscine à 2350 mètres d’altitude. Là, j’ai appris à des montagnards à retenir leur souffle, à plonger dans le froid glacial, entourés de neige, dans un mélange saisissant de deux mondes que tout semble opposer.</p>
+        <p>Ma passion pour l’apnée ne se limitait pas aux bassins de compétition. Je l’ai emportée avec moi sur les pistes enneigées, en donnant des cours dans une piscine à 2350 mètres d’altitude. Là, j’ai appris à des montagnards à retenir leur souffle.</p>
       </div>
     </article>
 
     <article class="chapter reveal">
-      <div class="mark">La mer<small>Pêcheur professionnel</small></div>
+      <div class="mark">La mer<small>Pêcheur</small></div>
       <div>
-        <p>Par la suite, je suis devenu pêcheur professionnel, mais toujours en apnée, en communion avec la mer. Cette pratique me permettait de sélectionner avec soin et respect les espèces que je remontais à la surface, dans un geste que je considère comme une pêche sélective, respectueuse de la biodiversité marine.</p>
+        <p>Par la suite, je suis devenu pêcheur professionnel, <strong>exclusivement en apnée</strong>, et capitaine 200, en communion avec la mer. Cette pratique me permettait de sélectionner avec soin et respect les espèces que je remontais à la surface, dans un geste que je considère comme une pêche sélective, respectueuse de la biodiversité marine.</p>
         <div class="photo tall"><img src="img/noir-blanc.webp" alt="Portrait noir et blanc de Grégory" loading="lazy"></div>
       </div>
     </article>
@@ -370,6 +394,7 @@ about = head('Qui suis-je ? — Grégory Ortiz · En Profondeur',
       <div>
         <p>Aujourd’hui, je continue de partager mon expérience, de transmettre ce respect profond pour l’apnée et l’océan. La mer est au cœur de ma vie, et chaque immersion est un retour aux sources, un voyage intérieur aussi profond que les eaux dans lesquelles je plonge. Le BPJEPS plongée sans scaphandre n’est pas seulement un diplôme pour moi, c’est la reconnaissance d’un parcours de vie dédié à la passion de l’apnée.</p>
         <a class="more" href="coaching.html">Découvrir mes coachings →</a>
+        <p class="visio reveal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>Tous mes coachings se font en visio</p>
       </div>
     </article>
   </section>
@@ -432,6 +457,7 @@ coaching = head('Mes différents coachings — En Profondeur',
     </svg>
     <p class="eyebrow reveal">Les programmes</p>
     <h1 class="emerge">Mes différents <em>coachings</em></h1>
+    <p class="visio reveal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>Tous mes coachings se font en visio</p>
     <p class="lead reveal">Je vous propose une gamme complète de services de coaching adaptés à vos besoins spécifiques, que ce soit pour améliorer votre vie personnelle, vos performances sportives ou votre sécurité en mer. Mon engagement est de vous offrir un accompagnement personnalisé et attentif, en mettant à profit mes compétences et mon expérience pour vous aider à atteindre vos objectifs. Que vous souhaitiez renforcer votre confiance en vous, optimiser votre efficacité ou explorer de nouvelles profondeurs sous-marines, je suis à votre écoute et prêt à vous guider à chaque étape de votre parcours.</p>
   </section>
 
@@ -445,9 +471,10 @@ coaching = head('Mes différents coachings — En Profondeur',
             '150 €', 'séance d’1 h') \
     + offer('coaching-respiration', 'Coaching respiration &amp; relaxation',
             '<p>Je propose un <strong>coaching respiration ancré dans le réel</strong>, issu de mes expériences de vie, pas d’une théorie abstraite.</p>'
-            '<p style="margin-top:12px">Un accompagnement concret pour <strong>reprendre le contrôle émotionnel</strong>, idéal pour les personnes <strong>stressées</strong>.</p>'
+            '<p style="margin-top:12px">Un accompagnement concret pour <strong>reprendre le contrôle émotionnel</strong> et <strong>reprendre prise sur sa vie !</strong> Idéal pour les personnes <strong>stressées</strong>.</p>'
+            '<ul style="margin-top:14px"><li>Plus d’1 heure de coaching</li><li>Un enregistrement personnalisé</li><li>En écoute illimitée</li></ul>'
             '<p style="margin-top:12px"><a href="index.html#essayer" style="color:var(--teal)">Essayer une minute de respiration guidée →</a></p>',
-            '200 €', 'séance d’1 h') + '''
+            '200 €', 'séance de plus d’1 h') + '''
     </div>
 
     <div class="group-title reveal"><h2>Sport &amp; mer</h2><p>Pour les sportifs, apnéistes et chasseurs sous-marins.</p></div>
@@ -468,10 +495,10 @@ coaching = head('Mes différents coachings — En Profondeur',
             '150 €', 'séance') \
     + offer('coaching-profondeur', 'Coaching gagner en profondeur',
             '<p>Coaching spécialisé pour améliorer votre capacité à plonger plus en profondeur en toute sécurité.</p>',
-            '150 €', 'séance d’1 h 30') \
+            '150 €', 'séance d’1 h') \
     + offer('coaching-securite', 'Coaching sécurité',
             '<p>Je propose un coaching crucial pour vous apprendre les meilleures pratiques de sécurité sous l’eau et éviter les risques potentiels de la plongée.</p>',
-            '150 €', 'séance d’1 h 30') + '''
+            '150 €', 'séance d’1 h') + '''
     </div>
     <p class="lead reveal" style="margin-top:60px">Pour toute information supplémentaire ou pour réserver une séance, contactez-moi. Je suis impatient de vous accompagner dans vos projets et de vous aider à atteindre vos objectifs !</p>
   </section>
@@ -552,6 +579,8 @@ temoignages = head('Témoignages — En Profondeur',
     <div class="videos">
       <figure class="video reveal"><video controls playsinline preload="none" poster="img/video-1.webp" src="{VID_BASE}VIDEO-2024-06-28-12-50-25-1.mp4"></video><figcaption><span>Témoignage vidéo</span><span>1 min 16</span></figcaption></figure>
       <figure class="video reveal"><video controls playsinline preload="none" poster="img/video-2.webp" src="{VID_BASE}VIDEO-2024-07-02-16-28-14-1.mp4"></video><figcaption><span>Témoignage vidéo</span><span>6 min 57</span></figcaption></figure>
+      <figure class="video reveal"><video controls playsinline preload="none" poster="img/temoignage-3.webp" src="assets/video/temoignage-3.mp4"></video><figcaption><span>Témoignage vidéo</span><span>1 min 10</span></figcaption></figure>
+      <figure class="video reveal"><video controls playsinline preload="none" poster="img/temoignage-4.webp" src="assets/video/temoignage-4.mp4"></video><figcaption><span>Témoignage vidéo</span><span>5 min 01</span></figcaption></figure>
     </div>
   </section>
 ''' + CONTACT + footer()

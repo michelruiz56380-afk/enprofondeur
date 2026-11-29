@@ -314,7 +314,7 @@ about = head('Qui suis-je ? — Grégory Ortiz · En Profondeur',
           <li>Bac maths / philo</li>
           <li>Niveau DEUG STAPS</li>
           <li>Certifié PNL maître praticien avec Paul Pyronnet</li>
-          <li>Certifié Lionel Calderini</li>
+          <li>Certifié par Lionel Calderini</li>
         </ul>
       </div>
       <div class="portrait-card reveal"><img src="img/sourire.webp" alt="Grégory Ortiz, souriant" width="370" height="370"></div>

@@ -315,7 +315,7 @@
     const place = (y, rot, caught) => {
       diver.setAttribute('transform', `translate(${X} ${y}) rotate(${rot})`);
       depthTxt.textContent = Math.round(62 * Math.min(1, Math.max(0, (y - TOP) / (BOT - TOP)))) + ' m';
-      if (caught) fish.setAttribute('transform', rot < 90 ? `translate(${X + 12} ${y + 34}) rotate(90)` : `translate(${X + 22} ${y + 4}) rotate(-90)`);
+      if (caught) fish.setAttribute('transform', rot < 90 ? `translate(${X + 12} ${y + 34}) rotate(90)` : `translate(${X + 22} ${y + 4}) rotate(90)`);
       else fish.setAttribute('transform', `translate(${268 + Math.sin(performance.now() / 600) * 14} ${50 + 62 * 7 - 16})`);
     };
     if (reduce){ place(BOT, 0, true); depthTxt.textContent = '62 m'; }

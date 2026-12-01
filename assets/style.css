@@ -505,3 +505,15 @@ h1.emerge em .ch{background-image:linear-gradient(100deg,var(--teal),#9ad8ff 45%
 .needs{grid-template-columns:repeat(auto-fit,minmax(196px,1fr))}
 @media (min-width:901px){.videos{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .collage .c3 img{object-position:50% 25%}
+
+/* Mentions légales */
+.legal-page{max-width:900px;padding-top:2vh}
+.legal-block{padding:30px 0;border-top:1px solid var(--line)}
+.legal-block h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:16px;max-width:none}
+.legal-block p{color:var(--muted);max-width:72ch}
+.legal-block p+p{margin-top:12px}
+.legal-block a{color:var(--teal)}
+.legal-block dl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 24px}
+.legal-block dt{color:var(--muted);font-size:.92rem}
+.legal-block dd{font-weight:600}
+@media (max-width:600px){.legal-block dl{grid-template-columns:1fr;gap:2px}.legal-block dd{margin-bottom:10px}}

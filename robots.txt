@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /maquettes/
+Disallow: /medias/
+Disallow: /outils/
+
+Sitemap: https://enprofondeur.fr/sitemap.xml

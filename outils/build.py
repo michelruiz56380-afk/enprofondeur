@@ -108,6 +108,108 @@ def footer():
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# ------------------------------------------------------------------ SEO
+import json, re as _re, html as _html
+BASE = 'https://enprofondeur.fr'
+OG_IMAGE = BASE + '/img/og-enprofondeur.jpg'
+NAMES = {'index.html': 'Accueil', 'about.html': 'Qui suis-je', 'coaching.html': 'Coachings',
+         'temoignages.html': 'Témoignages', 'evenements.html': 'Événements',
+         'mentions-legales.html': 'Mentions légales', '404.html': 'Page introuvable'}
+
+BUSINESS = {
+    '@type': 'ProfessionalService', '@id': BASE + '/#business',
+    'name': 'En Profondeur', 'url': BASE + '/', 'image': OG_IMAGE, 'logo': BASE + '/img/icon-512.png',
+    'description': "Coaching de vie, coaching respiratoire, coaching sportif et apnée avec Grégory Ortiz, apnéiste et coach certifié PNL maître praticien. Accompagnements en visio.",
+    'telephone': '+68987087218', 'email': 'info@enprofondeur.fr',
+    'address': {'@type': 'PostalAddress', 'addressLocality': 'Punaauia', 'addressRegion': 'Tahiti', 'addressCountry': 'PF'},
+    'areaServed': ['Polynésie française', 'France', 'Monde (en visio)'],
+    'priceRange': '150 € – 200 €',
+    'founder': {'@id': BASE + '/about.html#gregory'},
+}
+PERSON = {
+    '@type': 'Person', '@id': BASE + '/about.html#gregory', 'name': 'Grégory Ortiz',
+    'jobTitle': 'Coach de vie et apnéiste', 'url': BASE + '/about.html', 'image': BASE + '/img/sourire.webp',
+    'description': "Apnéiste, ancien compétiteur de pêche sous-marine (3 championnats du monde), instructeur et coach certifié PNL maître praticien.",
+    'knowsAbout': ['Coaching de vie', 'Programmation neuro-linguistique', 'Respiration', 'Apnée', 'Pêche sous-marine'],
+    'worksFor': {'@id': BASE + '/#business'},
+}
+SERVICES = [
+    ('Coaching de vie', 150, 'Séance d’1 h en visio'),
+    ('Coaching respiration et relaxation', 200, 'Plus d’1 h de coaching en visio et un enregistrement personnalisé'),
+    ('Coaching sportif', 150, 'Séance en visio'),
+    ('Coaching pêche sous-marine', 150, 'Séance en visio'),
+    ('Coaching apnée', 150, 'Séance en visio'),
+    ('Coaching gagner en profondeur', 150, 'Séance d’1 h en visio'),
+    ('Coaching sécurité', 150, 'Séance d’1 h en visio'),
+]
+EVENT_DATES = ['2026-12-05', '2026-12-06', '2026-12-19', '2026-12-20', '2027-01-09', '2027-01-10',
+               '2027-01-23', '2027-01-24', '2027-02-06', '2027-02-07', '2027-02-20', '2027-02-21']
+
+
+def jsonld(name):
+    url = BASE + ('/' if name == 'index.html' else '/' + name)
+    g = []
+    if name == 'index.html':
+        g += [{'@type': 'WebSite', '@id': BASE + '/#website', 'url': BASE + '/', 'name': 'En Profondeur',
+               'inLanguage': 'fr-FR', 'publisher': {'@id': BASE + '/#business'}}, BUSINESS, PERSON]
+    if name == 'about.html':
+        g += [dict(PERSON, mainEntityOfPage=url)]
+    if name == 'coaching.html':
+        g += [{'@type': 'Service', 'name': n, 'description': d, 'serviceType': 'Coaching',
+               'provider': {'@id': BASE + '/#business'}, 'areaServed': 'Monde (en visio)',
+               'offers': {'@type': 'Offer', 'price': str(p), 'priceCurrency': 'EUR', 'url': url}} for n, p, d in SERVICES]
+    if name == 'evenements.html':
+        g += [{'@type': 'Event', 'name': 'Tahiti Freediving Experience',
+               'description': "Une journée d'immersion pour explorer l'apnée, le calme intérieur et vos sensations : respiration, technique, mental et 2 séances d'apnée sur câble en mer.",
+               'startDate': d, 'endDate': d, 'eventStatus': 'https://schema.org/EventScheduled',
+               'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+               'location': {'@type': 'Place', 'name': 'À bord du navire Discovery, Tahiti',
+                            'address': {'@type': 'PostalAddress', 'addressRegion': 'Tahiti', 'addressCountry': 'PF'}},
+               'image': BASE + '/img/evenements/tahiti-freediving-experience.webp',
+               'performer': {'@id': BASE + '/about.html#gregory'},
+               'organizer': {'@type': 'Organization', 'name': 'Tahiti Diving Center', 'url': 'https://www.eleutheratahiti.com'},
+               'maximumAttendeeCapacity': 6,
+               'offers': {'@type': 'Offer', 'price': '49000', 'priceCurrency': 'XPF', 'availability': 'https://schema.org/InStock',
+                          'url': 'https://www.eleutheratahiti.com/fr/contact', 'validFrom': '2026-11-01'}} for d in EVENT_DATES]
+    if name not in ('index.html', '404.html'):
+        g += [{'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': BASE + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': NAMES[name], 'item': url}]}]
+    return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False, separators=(',', ':'))
+
+
+def seo_head(name, html):
+    title = _html.unescape(_re.search(r'<title>(.*?)</title>', html).group(1))
+    desc = _html.unescape(_re.search(r'<meta name="description" content="(.*?)">', html).group(1))
+    url = BASE + ('/' if name == 'index.html' else '/' + name)
+    esc = lambda v: _html.escape(v, quote=True)
+    tags = [
+        '<meta name="theme-color" content="#0a3a6e">',
+        '<link rel="icon" href="img/favicon.svg" type="image/svg+xml">',
+        '<link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">',
+        '<link rel="apple-touch-icon" href="img/icon-180.png">',
+    ]
+    if name == '404.html':
+        tags.append('<meta name="robots" content="noindex">')
+    else:
+        tags += [
+            f'<link rel="canonical" href="{url}">',
+            '<meta property="og:type" content="website">',
+            '<meta property="og:site_name" content="En Profondeur">',
+            '<meta property="og:locale" content="fr_FR">',
+            f'<meta property="og:title" content="{esc(title)}">',
+            f'<meta property="og:description" content="{esc(desc)}">',
+            f'<meta property="og:url" content="{url}">',
+            f'<meta property="og:image" content="{OG_IMAGE}">',
+            '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+            '<meta property="og:image:alt" content="En Profondeur — Grégory Ortiz, coach de vie et apnéiste">',
+            '<meta name="twitter:card" content="summary_large_image">',
+        ]
+        if not MAQUETTE:
+            tags.append(f'<script type="application/ld+json">{jsonld(name)}</script>')
+    return html.replace('<link rel="preconnect" href="https://fonts.googleapis.com">',
+                        '\n'.join(tags) + '\n<link rel="preconnect" href="https://fonts.googleapis.com">', 1)
+
 
 def version_assets(html):
     """Ajoute ?v=<empreinte du fichier> aux fichiers locaux (css, js, images, vidéo) :
@@ -115,17 +217,34 @@ def version_assets(html):
     import hashlib, re
     def repl(m):
         attr, path = m.group(1), m.group(2)
-        f = os.path.join(ROOT, path)
+        f = os.path.join(ROOT, path.lstrip('/'))
         if not os.path.isfile(f):
             return m.group(0)
         h = hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]
         return f'{attr}="{path}?v={h}"'
-    return re.sub(r'(src|href|poster)="((?:assets|img)/[^"?#]+)"', repl, html)
+    return re.sub(r'(src|href|poster)="(/?(?:assets|img)/[^"?#]+)"', repl, html)
+
+
+def img_sizes(html):
+    """Ajoute width/height aux <img> qui n'en ont pas : le navigateur réserve la place (pas de saut de mise en page)."""
+    import re
+    from PIL import Image
+    def repl(m):
+        tag = m.group(0)
+        if ' width=' in tag:
+            return tag
+        src = re.search(r'src="/?([^"?#]+)"', tag)
+        f = os.path.join(ROOT, src.group(1)) if src else ''
+        if not os.path.isfile(f):
+            return tag
+        w, h = Image.open(f).size
+        return tag[:-1].rstrip('/').rstrip() + f' width="{w}" height="{h}">'
+    return re.sub(r'<img [^>]*>', repl, html)
 
 
 def write(name, html):
     with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
-        f.write(version_assets(html))
+        f.write(version_assets(img_sizes(seo_head(name, html))))
 
 
 # ------------------------------------------------------------------ ACCUEIL
@@ -134,15 +253,15 @@ TESTIMONIAL_SHORT = '''
       <blockquote class="reveal"><p>« J’ai pris conscience que je ne respirais pas. Par les exercices qu’il m’a conseillés, j’ai repris vie. Ces 3 mois ont changé ma façon de vivre. »</p><cite>Laure</cite></blockquote>
       <blockquote class="reveal"><p>« Son accompagnement m’a permis d’avoir des clefs que j’utilise encore 3 ans après. J’en suis ressortie grandie ! »</p><cite>Chloé</cite></blockquote>'''
 
-index = head('En Profondeur — Coaching avec Grégory Ortiz',
-             'Coaching de vie et coaching respiration avec Grégory Ortiz. Clarifier, reprendre confiance, retrouver le calme. Premier appel sans engagement.') \
+index = head('En Profondeur — Coaching de vie, respiration et apnée',
+             'Grégory Ortiz, coach de vie et apnéiste à Tahiti : coaching de vie, respiration, sport et apnée, tous en visio. Premier appel sans engagement.') \
     + header('index.html') + f'''
 <main>
   <section id="accueil" class="hero2">
     <div class="hero2-grid">
       <div class="hero2-text">
         <p class="eyebrow reveal">Grégory Ortiz · Coach de vie · PNL · Respiration</p>
-        <h1 class="hero2-title"><span class="ln"><span>En</span></span><span class="ln"><span>Profondeur</span></span></h1>
+        <h1 class="hero2-title"><span class="ln"><span>En</span></span> <span class="ln"><span>Profondeur</span></span><span class="sr-only"> — coaching de vie, respiration et apnée avec Grégory Ortiz</span></h1>
         <strong class="reveal">Clarifier ce qui vous bloque. Reprendre confiance. Retrouver le calme.</strong>
         <p class="reveal">Faites le premier pas vers votre transformation. Plongez avec moi dans cette aventure où, ensemble, nous explorerons vos profondeurs pour révéler votre potentiel.</p>
         <div class="ctas reveal">
@@ -298,8 +417,8 @@ index = head('En Profondeur — Coaching avec Grégory Ortiz',
 write('index.html', index)
 
 # ------------------------------------------------------------------ QUI SUIS-JE
-about = head('Qui suis-je ? — Grégory Ortiz · En Profondeur',
-             'Grégory Ortiz : enfant des montagnes grenobloises, champion de pêche sous-marine, moniteur d’apnée et coach. Son parcours.') \
+about = head('Grégory Ortiz, apnéiste et coach — Qui suis-je ?',
+             '40 ans d’apnée, 3 championnats du monde de pêche sous-marine, 62 m de profondeur : le parcours de Grégory Ortiz, coach certifié PNL maître praticien.') \
     + header('about.html') + '''
 <main>
   <section class="page-head">
@@ -570,8 +689,8 @@ def offer(id_, title, body, price, dur, cls='offer reveal'):
         <div class="price"><div><b>{price}</b> <span>/ {dur}</span><span class="cfp">{CFP[price]}</span></div><a class="btn teal small" href="#contact">Réserver</a></div>
       </article>'''
 
-coaching = head('Mes différents coachings — En Profondeur',
-                'Coaching de vie, respiration et relaxation, coaching sportif, apnée, pêche sous-marine, profondeur et sécurité. Tarifs et réservation.') \
+coaching = head('Coachings en visio et tarifs — En Profondeur',
+                'Coaching de vie, respiration et relaxation, sport, apnée, pêche sous-marine, profondeur et sécurité : tous en visio avec Grégory Ortiz. Tarifs en € et CFP.') \
     + header('coaching.html') + '''
 <main>
   <section class="page-head">
@@ -686,7 +805,7 @@ T = [
 ]
 
 VID_BASE = 'https://enprofondeur.fr/wp-content/uploads/2024/07/'
-temoignages = head('Témoignages — En Profondeur',
+temoignages = head('Témoignages de coaching — Grégory Ortiz | En Profondeur',
                    'Ils racontent leur accompagnement avec Grégory Ortiz : coaching de vie, respiration, préparation Ironman. 8 témoignages écrits et 4 en vidéo.') \
     + header('temoignages.html') + f'''
 <main>
@@ -709,8 +828,8 @@ temoignages = head('Témoignages — En Profondeur',
     <p class="eyebrow reveal">En vidéo</p>
     <h2 class="reveal">Ils en parlent <em>face caméra</em></h2>
     <div class="videos">
-      <figure class="video reveal"><video controls playsinline preload="none" poster="img/video-1.webp" src="{VID_BASE}VIDEO-2024-06-28-12-50-25-1.mp4"></video><figcaption><span>Témoignage vidéo</span><span>1 min 16</span></figcaption></figure>
-      <figure class="video reveal"><video controls playsinline preload="none" poster="img/video-2.webp" src="{VID_BASE}VIDEO-2024-07-02-16-28-14-1.mp4"></video><figcaption><span>Témoignage vidéo</span><span>6 min 57</span></figcaption></figure>
+      <figure class="video reveal"><video controls playsinline preload="none" poster="img/video-1.webp" src="assets/video/temoignage-1.mp4"></video><figcaption><span>Témoignage vidéo</span><span>1 min 16</span></figcaption></figure>
+      <figure class="video reveal"><video controls playsinline preload="none" poster="img/video-2.webp" src="assets/video/temoignage-2.mp4"></video><figcaption><span>Témoignage vidéo</span><span>6 min 57</span></figcaption></figure>
       <figure class="video reveal"><video controls playsinline preload="none" poster="img/temoignage-3.webp" src="assets/video/temoignage-3.mp4"></video><figcaption><span>Témoignage vidéo</span><span>1 min 10</span></figcaption></figure>
       <figure class="video reveal"><video controls playsinline preload="none" poster="img/temoignage-4.webp" src="assets/video/temoignage-4.mp4"></video><figcaption><span>Témoignage vidéo</span><span>5 min 01</span></figcaption></figure>
     </div>
@@ -733,8 +852,8 @@ WAVE_TOP = '''    <svg class="hero-waves page-waves" viewBox="0 0 1440 600" pres
 WAVE_BAND = '''  <div class="wave-band" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path data-wave="line 18 60 2200 0"/><path data-wave="line 14 80 2800 1"/><path data-wave="line 22 100 3400 2"/></svg></div>
 '''
 
-evenements = head('Événements — Tahiti Freediving Experience · En Profondeur',
-                  "Tahiti Freediving Experience : une journée d'immersion pour explorer l'apnée, le calme intérieur et vos sensations, encadrée par Grégory Ortiz. 6 participants maximum.") \
+evenements = head('Stage d’apnée à Tahiti — Tahiti Freediving Experience',
+                  "Une journée d’apnée en mer à Tahiti avec Grégory Ortiz : respiration, technique et mental. 6 participants maximum, 49 000 F CFP tout compris.") \
     + header('evenements.html') + f'''
 <main>
   <section class="page-head">
@@ -863,5 +982,83 @@ mentions = head('Mentions légales — En Profondeur',
   </section>
 ''' + CONTACT + footer()
 write('mentions-legales.html', mentions)
+
+# ------------------------------------------------------------------ PAGE 404
+page404 = head('Page introuvable — En Profondeur', 'Cette page n’existe pas ou a été déplacée.') \
+    + header('404.html') + f'''
+<main>
+  <section class="page-head" style="min-height:70vh">
+{WAVE_TOP}
+    <p class="eyebrow reveal">Erreur 404</p>
+    <h1 class="emerge">Trop <em>profond…</em></h1>
+    <p class="lead reveal">Cette page n’existe pas, ou elle a été déplacée lors de la refonte du site. Remontez à la surface :</p>
+    <div class="ctas reveal" style="margin-top:28px">
+      <a class="btn teal" href="/">Revenir à l’accueil</a>
+      <a class="btn" href="/coaching.html">Voir les coachings</a>
+    </div>
+  </section>
+''' + footer()
+# chemins absolus : la page 404 est servie à n'importe quelle adresse (ex. /about/vieux-lien)
+page404 = page404.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/') \
+                 .replace('href="img/', 'href="/img/').replace('src="img/', 'src="/img/')
+for _f in [p for p, _ in PAGES] + ['mentions-legales.html']:
+    page404 = page404.replace(f'href="{_f}"', f'href="/{_f}"')
+write('404.html', page404)
+
+# ------------------------------------------------------------------ FICHIERS DE PRODUCTION
+if not MAQUETTE:
+    import datetime
+    today = datetime.date.today().isoformat()
+    urls = [('/', '1.0'), ('/about.html', '0.9'), ('/coaching.html', '0.9'), ('/temoignages.html', '0.8'),
+            ('/evenements.html', '0.8'), ('/mentions-legales.html', '0.3')]
+    with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u, prio in urls:
+            f.write(f'  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod><priority>{prio}</priority></url>\n')
+        f.write('</urlset>\n')
+    with open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8') as f:
+        f.write(f'User-agent: *\nAllow: /\nDisallow: /maquettes/\nDisallow: /medias/\nDisallow: /outils/\n\nSitemap: {BASE}/sitemap.xml\n')
+    with open(os.path.join(OUT, '.htaccess'), 'w', encoding='utf-8') as f:
+        f.write('''# En Profondeur — configuration de production (enprofondeur.fr)
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Une seule adresse : https, sans « www »
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\\. [NC]
+  RewriteRule ^ https://enprofondeur.fr%{REQUEST_URI} [L,R=301]
+
+  # Anciennes pages WordPress -> nouvelles pages (conserve le référencement)
+  RewriteRule ^about/?$ /about.html [L,R=301]
+  RewriteRule ^coaching/?$ /coaching.html [L,R=301]
+  RewriteRule ^temoignages/?$ /temoignages.html [L,R=301]
+  RewriteRule ^contact/?$ /#contact [L,R=301,NE]
+
+  # Restes de WordPress : signalés comme supprimés définitivement
+  RewriteRule ^(feed|comments/feed|wp-admin|wp-login\\.php|wp-json|xmlrpc\\.php|wp-content|wp-includes)(/.*)?$ - [G,L]
+
+  # Jamais servis en ligne
+  RewriteRule ^(\\.git|maquettes|medias|outils|\\.hostinger)(/.*)?$ - [R=404,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\\.(css|js|webp|png|jpg|svg|mp4)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain
+</IfModule>
+''')
 
 print('ok', OUT, 'maquette' if MAQUETTE else 'production')

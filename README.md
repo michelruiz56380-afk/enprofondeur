@@ -68,7 +68,7 @@ Les deux vidéos de témoignages sont lues directement depuis `enprofondeur.fr`.
 
 - [ ] Tarifs alignés sur le site en ligne au 26/11/2026 (€ et CFP) : à revérifier juste avant la mise en ligne.
 - [ ] Faire confirmer par Grégory que l'homme assis à côté de lui dans le teaser accepte d'apparaître sur le site.
-- [ ] Brancher le bouton « Réserver un premier appel » sur un outil de réservation (Cal.com ou Calendly). Il pointe aujourd'hui vers `#`.
+- [x] Bouton « Réserver un premier appel » : ouvre un e-mail prérempli vers info@enprofondeur.fr (à remplacer par Calendly / Cal.com si besoin).
 - [ ] Mentions légales : compléter l'adresse postale complète (la page n'indique que « Punaauia ») et vérifier la mention TVA.
 - [ ] Faire écrire par Grégory le paragraphe sur son passage de l'apnée au coaching (encadré sur `about.html`).
 - [ ] Confirmer à quoi correspond « 07:12 » sur la photo de la montre d'apnée (record d'apnée statique ?).

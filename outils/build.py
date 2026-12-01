@@ -11,6 +11,7 @@ os.makedirs(OUT, exist_ok=True)
 TEL = ('#', 'Téléphone France (exemple)') if MAQUETTE else ('tel:+33763734512', '+33 7 63 73 45 12')
 TEL_PF = ('#', 'Téléphone Tahiti (exemple)') if MAQUETTE else ('tel:+68987087218', '+689 87 08 72 18')
 MAIL = ('#', 'E-mail (exemple)') if MAQUETTE else ('mailto:info@enprofondeur.fr', 'info@enprofondeur.fr')
+RESA_APPEL = '#' if MAQUETTE else 'mailto:info@enprofondeur.fr?subject=' + 'Premier%20appel%20d%C3%A9couverte' + '&amp;body=' + 'Bonjour%20Gr%C3%A9gory%2C%0A%0AJe%20souhaiterais%20r%C3%A9server%20un%20premier%20appel.%0A%0AMes%20disponibilit%C3%A9s%20%3A%0AMon%20t%C3%A9l%C3%A9phone%20%3A%0A'
 BADGE = ('<div style="position:fixed;bottom:16px;right:16px;z-index:20;background:#ffd36b;color:#2a1d00;'
          'font:700 .72rem Manrope,sans-serif;padding:7px 12px;border-radius:999px;letter-spacing:.04em">'
          'MAQUETTE DE TRAVAIL · non officielle</div>') if MAQUETTE else ''
@@ -80,7 +81,7 @@ CONTACT = f'''
           <li>Je vous propose l’accompagnement adapté</li>
         </ol>
         <div class="contact-row reveal">
-          <a class="btn teal" href="#" title="À brancher sur Calendly / Cal.com">Réserver un premier appel</a>
+          <a class="btn teal" href="{RESA_APPEL}">Réserver un premier appel</a>
           <a class="btn" href="{TEL[0]}" title="France">🇫🇷 {TEL[1]}</a>
           <a class="btn" href="{TEL_PF[0]}" title="Tahiti">🇵🇫 {TEL_PF[1]}</a>
           <a class="btn" href="{MAIL[0]}">{MAIL[1]}</a>

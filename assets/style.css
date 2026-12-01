@@ -546,3 +546,8 @@ h1.emerge em .ch{background-image:linear-gradient(100deg,var(--teal),#9ad8ff 45%
 @keyframes ray{to{opacity:.4;transform:translateX(18px)}}
 @media (max-width:900px){.dive-grid{grid-template-columns:1fr}.dive-text{order:-1}}
 @media (prefers-reduced-motion:reduce){.dive-svg .ray{animation:none}}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Cibles tactiles du pied de page */
+footer.site nav a,footer.site .legal a{display:inline-block;padding:8px 2px}
+img{height:auto}
+.hero2-visual .bust{height:113%}

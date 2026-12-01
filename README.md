@@ -38,6 +38,14 @@ Les 4 pages ont été générées par ce script : en-tête, bloc contact et pied
 python3 outils/build.py .
 ```
 
+## En ligne
+
+Le site est publié sur **https://enprofondeur.fr** depuis le 1er décembre 2026 (il remplace l'ancien WordPress, récupérable via les sauvegardes quotidiennes de hPanel). Pour publier une mise à jour :
+
+```bash
+outils/deployer-production.sh --oui-je-confirme
+```
+
 ## Site de test sur Hostinger
 
 Le site est publié pour test sur https://legendary-mediumturquoise-fox-24.hostingersite.com, avec l'indexation Google bloquée.
@@ -76,4 +84,5 @@ Les deux vidéos de témoignages sont lues directement depuis `enprofondeur.fr`.
 - [ ] Choisir une signature pour le témoignage de la kinésithérapeute : « Anonyme » ou « Stéphanie » ? Il est signé « Stéphanie » sur l'accueil du site actuel et « Anonyme » sur sa page Témoignages.
 - [ ] Remplacer le logo baleine par un logo propre à Grégory.
 - [ ] Prévoir un outil de mesure d'audience compatible avec les règles sur les cookies (RGPD).
-- [ ] Mettre le site en ligne en conservant les adresses `/about/`, `/coaching/` et `/temoignages/`, pour garder le référencement acquis.
+- [x] Mis en ligne ; `/about/`, `/coaching/` et `/temoignages/` redirigent (301) vers les nouvelles pages.
+- [ ] Déclarer le site et `https://enprofondeur.fr/sitemap.xml` dans Google Search Console.

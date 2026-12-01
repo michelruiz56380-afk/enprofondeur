@@ -342,6 +342,127 @@ about = head('Qui suis-je ? — Grégory Ortiz · En Profondeur',
     </div>
   </section>
 
+  <section class="dive" id="moins-62">
+    <div class="dive-grid">
+      <figure class="dive-scene reveal">
+<svg class="dive-svg" viewBox="0 0 640 544" role="img" aria-labelledby="diveTitle diveDesc">
+  <title id="diveTitle">Une apnée à 62 mètres, comparée à la tour de Pise</title>
+  <desc id="diveDesc">Un chasseur sous-marin descend en apnée le long d'un câble jusqu'à 62 mètres, attrape un poisson et remonte. À côté, la tour de Pise (57 mètres) posée au fond : son sommet reste 5 mètres sous la surface.</desc>
+  <defs>
+    <linearGradient id="dvWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3fb4e6"/><stop offset=".35" stop-color="#1667a8"/><stop offset=".75" stop-color="#0a2f66"/><stop offset="1" stop-color="#041634"/>
+    </linearGradient>
+    <linearGradient id="dvRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="dvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9ff" stop-opacity=".0"/><stop offset="1" stop-color="#bfe9ff" stop-opacity=".18"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="50" fill="url(#dvSky)"/>
+  <rect x="0" y="50" width="640" height="494" fill="url(#dvWater)" rx="0"/>
+  <path class="ray" d="M150 50 L110 484 L190 484 L190 50Z" fill="url(#dvRay)"/>
+  <path class="ray r2" d="M330 50 L300 364 L370 364 L360 50Z" fill="url(#dvRay)"/>
+  <path class="surface" d="M0 50 Q40 45 80 50 T160 50 T240 50 T320 50 T400 50 T480 50 T560 50 T640 50"/>
+  <text class="lbl" x="70" y="36">Surface</text>
+  <path class="seabed" d="M0 484 C120 478 220 488 330 482 S560 490 640 480 V544 H0Z"/>
+  <g class="ruler"><line x1="44" x2="58" y1="50" y2="50"/><text x="38" y="54" text-anchor="end">0 m</text><line x1="44" x2="58" y1="120" y2="120"/><text x="38" y="124" text-anchor="end">10 m</text><line x1="44" x2="58" y1="190" y2="190"/><text x="38" y="194" text-anchor="end">20 m</text><line x1="44" x2="58" y1="260" y2="260"/><text x="38" y="264" text-anchor="end">30 m</text><line x1="44" x2="58" y1="330" y2="330"/><text x="38" y="334" text-anchor="end">40 m</text><line x1="44" x2="58" y1="400" y2="400"/><text x="38" y="404" text-anchor="end">50 m</text><line x1="44" x2="58" y1="470" y2="470"/><text x="38" y="474" text-anchor="end">60 m</text></g>
+  <line class="mark62" x1="44" x2="640" y1="484" y2="484"/>
+  <text class="lbl strong" x="64" y="476">−62 m</text>
+  <g class="pisa" transform="rotate(4 486 484)">
+<rect x="431.8" y="407.0" width="108.5" height="77.0" rx="2"/>
+<path class="arc" d="M435.2 481.0V434.4a4.3 4.3 0 0 1 8.7 0V481.0"/>
+<path class="arc" d="M450.7 481.0V434.4a4.3 4.3 0 0 1 8.7 0V481.0"/>
+<path class="arc" d="M466.2 481.0V434.4a4.3 4.3 0 0 1 8.7 0V481.0"/>
+<path class="arc" d="M481.7 481.0V434.4a4.3 4.3 0 0 1 8.7 0V481.0"/>
+<path class="arc" d="M497.2 481.0V434.4a4.3 4.3 0 0 1 8.7 0V481.0"/>
+<path class="arc" d="M512.7 481.0V434.4a4.3 4.3 0 0 1 8.7 0V481.0"/>
+<path class="arc" d="M528.2 481.0V434.4a4.3 4.3 0 0 1 8.7 0V481.0"/>
+<line class="band" x1="431.8" x2="540.2" y1="409.0" y2="409.0"/>
+<rect x="431.8" y="364.2" width="108.5" height="42.8" rx="2"/>
+<path class="arc" d="M435.2 404.0V381.4a4.3 4.3 0 0 1 8.7 0V404.0"/>
+<path class="arc" d="M450.7 404.0V381.4a4.3 4.3 0 0 1 8.7 0V404.0"/>
+<path class="arc" d="M466.2 404.0V381.4a4.3 4.3 0 0 1 8.7 0V404.0"/>
+<path class="arc" d="M481.7 404.0V381.4a4.3 4.3 0 0 1 8.7 0V404.0"/>
+<path class="arc" d="M497.2 404.0V381.4a4.3 4.3 0 0 1 8.7 0V404.0"/>
+<path class="arc" d="M512.7 404.0V381.4a4.3 4.3 0 0 1 8.7 0V404.0"/>
+<path class="arc" d="M528.2 404.0V381.4a4.3 4.3 0 0 1 8.7 0V404.0"/>
+<line class="band" x1="431.8" x2="540.2" y1="366.2" y2="366.2"/>
+<rect x="431.8" y="321.4" width="108.5" height="42.8" rx="2"/>
+<path class="arc" d="M435.2 361.2V338.6a4.3 4.3 0 0 1 8.7 0V361.2"/>
+<path class="arc" d="M450.7 361.2V338.6a4.3 4.3 0 0 1 8.7 0V361.2"/>
+<path class="arc" d="M466.2 361.2V338.6a4.3 4.3 0 0 1 8.7 0V361.2"/>
+<path class="arc" d="M481.7 361.2V338.6a4.3 4.3 0 0 1 8.7 0V361.2"/>
+<path class="arc" d="M497.2 361.2V338.6a4.3 4.3 0 0 1 8.7 0V361.2"/>
+<path class="arc" d="M512.7 361.2V338.6a4.3 4.3 0 0 1 8.7 0V361.2"/>
+<path class="arc" d="M528.2 361.2V338.6a4.3 4.3 0 0 1 8.7 0V361.2"/>
+<line class="band" x1="431.8" x2="540.2" y1="323.4" y2="323.4"/>
+<rect x="431.8" y="278.6" width="108.5" height="42.8" rx="2"/>
+<path class="arc" d="M435.2 318.4V295.7a4.3 4.3 0 0 1 8.7 0V318.4"/>
+<path class="arc" d="M450.7 318.4V295.7a4.3 4.3 0 0 1 8.7 0V318.4"/>
+<path class="arc" d="M466.2 318.4V295.7a4.3 4.3 0 0 1 8.7 0V318.4"/>
+<path class="arc" d="M481.7 318.4V295.7a4.3 4.3 0 0 1 8.7 0V318.4"/>
+<path class="arc" d="M497.2 318.4V295.7a4.3 4.3 0 0 1 8.7 0V318.4"/>
+<path class="arc" d="M512.7 318.4V295.7a4.3 4.3 0 0 1 8.7 0V318.4"/>
+<path class="arc" d="M528.2 318.4V295.7a4.3 4.3 0 0 1 8.7 0V318.4"/>
+<line class="band" x1="431.8" x2="540.2" y1="280.6" y2="280.6"/>
+<rect x="431.8" y="235.7" width="108.5" height="42.8" rx="2"/>
+<path class="arc" d="M435.2 275.6V252.9a4.3 4.3 0 0 1 8.7 0V275.6"/>
+<path class="arc" d="M450.7 275.6V252.9a4.3 4.3 0 0 1 8.7 0V275.6"/>
+<path class="arc" d="M466.2 275.6V252.9a4.3 4.3 0 0 1 8.7 0V275.6"/>
+<path class="arc" d="M481.7 275.6V252.9a4.3 4.3 0 0 1 8.7 0V275.6"/>
+<path class="arc" d="M497.2 275.6V252.9a4.3 4.3 0 0 1 8.7 0V275.6"/>
+<path class="arc" d="M512.7 275.6V252.9a4.3 4.3 0 0 1 8.7 0V275.6"/>
+<path class="arc" d="M528.2 275.6V252.9a4.3 4.3 0 0 1 8.7 0V275.6"/>
+<line class="band" x1="431.8" x2="540.2" y1="237.7" y2="237.7"/>
+<rect x="431.8" y="192.9" width="108.5" height="42.8" rx="2"/>
+<path class="arc" d="M435.2 232.7V210.1a4.3 4.3 0 0 1 8.7 0V232.7"/>
+<path class="arc" d="M450.7 232.7V210.1a4.3 4.3 0 0 1 8.7 0V232.7"/>
+<path class="arc" d="M466.2 232.7V210.1a4.3 4.3 0 0 1 8.7 0V232.7"/>
+<path class="arc" d="M481.7 232.7V210.1a4.3 4.3 0 0 1 8.7 0V232.7"/>
+<path class="arc" d="M497.2 232.7V210.1a4.3 4.3 0 0 1 8.7 0V232.7"/>
+<path class="arc" d="M512.7 232.7V210.1a4.3 4.3 0 0 1 8.7 0V232.7"/>
+<path class="arc" d="M528.2 232.7V210.1a4.3 4.3 0 0 1 8.7 0V232.7"/>
+<line class="band" x1="431.8" x2="540.2" y1="194.9" y2="194.9"/>
+<rect x="431.8" y="150.1" width="108.5" height="42.8" rx="2"/>
+<path class="arc" d="M435.2 189.9V167.3a4.3 4.3 0 0 1 8.7 0V189.9"/>
+<path class="arc" d="M450.7 189.9V167.3a4.3 4.3 0 0 1 8.7 0V189.9"/>
+<path class="arc" d="M466.2 189.9V167.3a4.3 4.3 0 0 1 8.7 0V189.9"/>
+<path class="arc" d="M481.7 189.9V167.3a4.3 4.3 0 0 1 8.7 0V189.9"/>
+<path class="arc" d="M497.2 189.9V167.3a4.3 4.3 0 0 1 8.7 0V189.9"/>
+<path class="arc" d="M512.7 189.9V167.3a4.3 4.3 0 0 1 8.7 0V189.9"/>
+<path class="arc" d="M528.2 189.9V167.3a4.3 4.3 0 0 1 8.7 0V189.9"/>
+<line class="band" x1="431.8" x2="540.2" y1="152.1" y2="152.1"/>
+<rect x="449.1" y="87.1" width="73.8" height="63.0" rx="2"/>
+<path class="arc" d="M452.4 147.1V110.1a4.1 4.1 0 0 1 8.3 0V147.1"/>
+<path class="arc" d="M467.1 147.1V110.1a4.1 4.1 0 0 1 8.3 0V147.1"/>
+<path class="arc" d="M481.9 147.1V110.1a4.1 4.1 0 0 1 8.3 0V147.1"/>
+<path class="arc" d="M496.6 147.1V110.1a4.1 4.1 0 0 1 8.3 0V147.1"/>
+<path class="arc" d="M511.4 147.1V110.1a4.1 4.1 0 0 1 8.3 0V147.1"/>
+<line class="band" x1="449.1" x2="522.9" y1="89.1" y2="89.1"/>
+</g>
+  <line class="mark5" x1="420" x2="632" y1="87.1" y2="87.1"/>
+  <text class="lbl small" x="630" y="79.1" text-anchor="end">sommet : −5 m</text>
+  <text class="lbl small" x="630" y="510" text-anchor="end">Tour de Pise · 57 m</text>
+  <line class="rope" x1="236" x2="236" y1="42" y2="484"/>
+  <ellipse class="buoy" cx="236" cy="44" rx="16" ry="9"/>
+  <g id="dvFish" class="fish" transform="translate(268 468)">
+    <path d="M-16 0 C-8 -9 8 -9 14 0 C8 9 -8 9 -16 0Z"/><path d="M14 0 L24 -8 L22 0 L24 8Z"/><circle cx="-9" cy="-2" r="1.6" class="eye"/>
+  </g>
+  <g id="dvDiver" class="diver" transform="translate(248 60)">
+    <path class="fin" d="M-6 -16 L-13 -50 L-2 -50 L-1 -16Z"/><path class="fin" d="M6 -16 L13 -50 L2 -50 L1 -16Z"/>
+    <rect x="-7" y="-18" width="14" height="30" rx="6"/>
+    <circle cx="0" cy="18" r="7"/>
+    <path class="arm" d="M-6 10 L-3 30" /><path class="arm" d="M6 10 L3 30"/>
+  </g>
+  <g class="depth"><rect x="292" y="64" width="120" height="50" rx="12"/><text id="dvDepth" x="352" y="98" text-anchor="middle">0 m</text></g>
+</svg>
+      </figure>
+      <div class="dive-text">
+        <p class="eyebrow reveal">Ce que représentent 62 mètres</p>
+        <h2 class="reveal">Plus profond que la tour de Pise <em>est haute</em></h2>
+        <p class="lead reveal">Une seule inspiration. Descendre jusqu’à 62 m, chasser, puis remonter à la surface.</p>
+        <p class="lead reveal" style="margin-top:14px">Posée au fond, la tour de Pise (57 m) garderait encore son sommet <strong>5 m sous l’eau</strong>. C’est un immeuble d’environ 24 étages, parcouru deux fois, sans respirer.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="wave-band" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path data-wave="line 18 60 2200 0"/><path data-wave="line 14 80 2800 1"/><path data-wave="line 22 100 3400 2"/></svg></div>
   <section class="story" style="padding-top:2vh">
     <article class="chapter reveal">

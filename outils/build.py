@@ -8,7 +8,8 @@ OUT = sys.argv[1]
 MAQUETTE = '--maquette' in sys.argv
 os.makedirs(OUT, exist_ok=True)
 
-TEL = ('#', 'Téléphone (exemple)') if MAQUETTE else ('tel:+33763734512', '+33 7 63 73 45 12')
+TEL = ('#', 'Téléphone France (exemple)') if MAQUETTE else ('tel:+33763734512', '+33 7 63 73 45 12')
+TEL_PF = ('#', 'Téléphone Tahiti (exemple)') if MAQUETTE else ('tel:+68987087218', '+689 87 08 72 18')
 MAIL = ('#', 'E-mail (exemple)') if MAQUETTE else ('mailto:info@enprofondeur.fr', 'info@enprofondeur.fr')
 BADGE = ('<div style="position:fixed;bottom:16px;right:16px;z-index:20;background:#ffd36b;color:#2a1d00;'
          'font:700 .72rem Manrope,sans-serif;padding:7px 12px;border-radius:999px;letter-spacing:.04em">'
@@ -80,7 +81,8 @@ CONTACT = f'''
         </ol>
         <div class="contact-row reveal">
           <a class="btn teal" href="#" title="À brancher sur Calendly / Cal.com">Réserver un premier appel</a>
-          <a class="btn" href="{TEL[0]}">{TEL[1]}</a>
+          <a class="btn" href="{TEL[0]}" title="France">🇫🇷 {TEL[1]}</a>
+          <a class="btn" href="{TEL_PF[0]}" title="Tahiti">🇵🇫 {TEL_PF[1]}</a>
           <a class="btn" href="{MAIL[0]}">{MAIL[1]}</a>
         </div>
       </div>
@@ -684,7 +686,7 @@ mentions = head('Mentions légales — En Profondeur',
         <dt>Activités</dt><dd>Formation continue d’adultes (8559A) · Autres enseignements (8559B)</dd>
         <dt>Adresse</dt><dd>Punaauia, Tahiti, Polynésie française</dd>
         <dt>Courriel</dt><dd><a href="{MAIL[0]}">{MAIL[1]}</a></dd>
-        <dt>Téléphone</dt><dd><a href="{TEL[0]}">{TEL[1]}</a></dd>
+        <dt>Téléphone</dt><dd><a href="{TEL[0]}">{TEL[1]}</a> (France)<br><a href="{TEL_PF[0]}">{TEL_PF[1]}</a> (Tahiti)</dd>
         <dt>Directeur de la publication</dt><dd>Grégory Ortiz</dd>
       </dl>
     </article>

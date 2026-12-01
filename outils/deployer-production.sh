@@ -19,7 +19,7 @@ AUTH=(); [ -n "${HOSTINGER_API_TOKEN:-}" ] && AUTH=(-H "Authorization: Bearer $H
 [ "${1:-}" = "--oui-je-confirme" ] || { echo "Ajoutez --oui-je-confirme pour publier sur $DOMAIN."; exit 1; }
 cd "$REPO"
 [ -z "$(git status --porcelain)" ] || { echo "Des modifications ne sont pas enregistrées (commit) : arrêt."; exit 1; }
-grep -q 'name="robots" content="noindex' ./*.html && { echo "Une page contient noindex : arrêt."; exit 1; }
+grep -l 'name="robots" content="noindex' ./*.html | grep -qv '404.html' && { echo "Une page contient noindex : arrêt."; exit 1; }
 
 echo "1/3  Archive…"
 mkdir "$WORK/site"

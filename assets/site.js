@@ -306,6 +306,37 @@
     });
   });
 
+  /* ---- Scène « −62 m » : descente, prise du poisson, remontée (7 px = 1 m) ---- */
+  const diver = $('#dvDiver');
+  if (diver){
+    const fish = $('#dvFish'), depthTxt = $('#dvDepth');
+    const TOP = 60, BOT = 50 + 62 * 7 - 30, X = 248;
+    const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+    const place = (y, rot, caught) => {
+      diver.setAttribute('transform', `translate(${X} ${y}) rotate(${rot})`);
+      depthTxt.textContent = Math.round(62 * Math.min(1, Math.max(0, (y - TOP) / (BOT - TOP)))) + ' m';
+      if (caught) fish.setAttribute('transform', rot < 90 ? `translate(${X + 12} ${y + 34}) rotate(90)` : `translate(${X + 22} ${y + 4}) rotate(-90)`);
+      else fish.setAttribute('transform', `translate(${268 + Math.sin(performance.now() / 600) * 14} ${50 + 62 * 7 - 16})`);
+    };
+    if (reduce){ place(BOT, 0, true); depthTxt.textContent = '62 m'; }
+    else {
+      let t0 = null, visible = false;
+      new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible && t0 === null) t0 = performance.now(); }), {threshold:.3}).observe(diver.ownerSVGElement);
+      (function tick(now){
+        if (visible && t0 !== null){
+          const t = ((now - t0) / 1000) % 16;
+          if (t < 1.2) place(TOP, 0, false);                                    // dernière inspiration
+          else if (t < 7.2) place(TOP + (BOT - TOP) * ease((t - 1.2) / 6), 0, false); // descente
+          else if (t < 8.2) place(BOT, 0, t > 7.7);                              // la prise
+          else if (t < 8.9) place(BOT, ((t - 8.2) / .7) * 180, true);            // demi-tour
+          else if (t < 14.4) place(BOT - (BOT - TOP) * ease((t - 8.9) / 5.5), 180, true); // remontée
+          else place(TOP, 180, true);                                            // surface
+        }
+        requestAnimationFrame(tick);
+      })(performance.now());
+    }
+  }
+
   /* ---- Une seule vidéo à la fois ---- */
   const vids = [...document.querySelectorAll('video')];
   vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => o !== v && o.pause())));

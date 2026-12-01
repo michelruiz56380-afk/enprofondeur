@@ -517,3 +517,32 @@ h1.emerge em .ch{background-image:linear-gradient(100deg,var(--teal),#9ad8ff 45%
 .legal-block dt{color:var(--muted);font-size:.92rem}
 .legal-block dd{font-weight:600}
 @media (max-width:600px){.legal-block dl{grid-template-columns:1fr;gap:2px}.legal-block dd{margin-bottom:10px}}
+
+/* Scène « −62 m » (Qui suis-je) */
+.dive-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,70px);align-items:center}
+.dive-scene{margin:0;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,8,30,.5),0 0 0 1px var(--line)}
+.dive-svg{display:block;width:100%;height:auto}
+.dive-svg .surface{fill:none;stroke:#e9f8ff;stroke-width:2;opacity:.9}
+.dive-svg .seabed{fill:#c9b78f;opacity:.35}
+.dive-svg .ruler line{stroke:rgba(255,255,255,.55);stroke-width:1.5}
+.dive-svg text{font-family:Manrope,system-ui,sans-serif;fill:rgba(240,248,255,.8);font-size:13px;font-weight:600}
+.dive-svg .lbl.strong{fill:#fff;font-size:17px;font-weight:800}
+.dive-svg .lbl.small{font-size:12.5px}
+.dive-svg .mark62{stroke:#5be4ff;stroke-width:1.5;stroke-dasharray:6 5}
+.dive-svg .mark5{stroke:rgba(255,255,255,.55);stroke-width:1;stroke-dasharray:3 4}
+.dive-svg .pisa rect{fill:rgba(240,236,225,.16);stroke:rgba(255,255,255,.6);stroke-width:1.2}
+.dive-svg .pisa .arc,.dive-svg .pisa .band{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1}
+.dive-svg .rope{stroke:rgba(255,255,255,.55);stroke-width:1.5}
+.dive-svg .buoy{fill:#ff8a3d}
+.dive-svg .diver rect,.dive-svg .diver circle{fill:#06142e;stroke:#5be4ff;stroke-width:1.3}
+.dive-svg .diver .fin{fill:#06142e;stroke:#5be4ff;stroke-width:1.1}
+.dive-svg .diver .arm{stroke:#06142e;stroke-width:4;stroke-linecap:round}
+.dive-svg .fish path{fill:#ffcf6b}
+.dive-svg .fish .eye{fill:#06142e}
+.dive-svg .depth rect{fill:rgba(2,10,28,.6);stroke:rgba(91,228,255,.5)}
+.dive-svg #dvDepth{fill:#5be4ff;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.dive-svg .ray{animation:ray 7s ease-in-out infinite alternate}
+.dive-svg .ray.r2{animation-duration:9s}
+@keyframes ray{to{opacity:.4;transform:translateX(18px)}}
+@media (max-width:900px){.dive-grid{grid-template-columns:1fr}.dive-text{order:-1}}
+@media (prefers-reduced-motion:reduce){.dive-svg .ray{animation:none}}

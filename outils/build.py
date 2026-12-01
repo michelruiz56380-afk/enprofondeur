@@ -96,7 +96,7 @@ def footer():
 <footer class="site">
   <span>© Grégory Ortiz · En Profondeur</span>
   <nav aria-label="Pied de page">{links}</nav>
-  <div class="legal"><a href="#" title="Obligatoire : page à créer">Mentions légales [ à créer ]</a><span>Made by mimi</span></div>
+  <div class="legal"><a href="mentions-legales.html">Mentions légales</a><span>Made by mimi</span></div>
 </footer>
 <script src="assets/site.js"></script>
 </body>
@@ -659,5 +659,86 @@ evenements = head('Événements — Tahiti Freediving Experience · En Profondeu
   </section>
 ''' + CONTACT + footer()
 write('evenements.html', evenements)
+
+# ------------------------------------------------------------------ MENTIONS LÉGALES
+MAJ_MENTIONS = '1er décembre 2026'
+
+mentions = head('Mentions légales — En Profondeur',
+                'Mentions légales du site En Profondeur : éditeur, hébergeur, propriété intellectuelle et données personnelles.') \
+    + header('mentions-legales.html') + f'''
+<main>
+  <section class="page-head">
+{WAVE_TOP}
+    <p class="eyebrow reveal">Informations légales</p>
+    <h1 class="emerge">Mentions <em>légales</em></h1>
+    <p class="lead reveal">Dernière mise à jour : {MAJ_MENTIONS}.</p>
+  </section>
+{WAVE_BAND}  <section class="legal-page">
+
+    <article class="legal-block reveal">
+      <h2>Éditeur du site</h2>
+      <dl>
+        <dt>Nom</dt><dd>Grégory Ortiz</dd>
+        <dt>Statut</dt><dd>Entrepreneur individuel (personne physique)</dd>
+        <dt>N° TAHITI</dt><dd>H10282 — établissement 001</dd>
+        <dt>Activités</dt><dd>Formation continue d’adultes (8559A) · Autres enseignements (8559B)</dd>
+        <dt>Adresse</dt><dd>Punaauia, Tahiti, Polynésie française</dd>
+        <dt>Courriel</dt><dd><a href="{MAIL[0]}">{MAIL[1]}</a></dd>
+        <dt>Téléphone</dt><dd><a href="{TEL[0]}">{TEL[1]}</a></dd>
+        <dt>Directeur de la publication</dt><dd>Grégory Ortiz</dd>
+      </dl>
+    </article>
+
+    <article class="legal-block reveal">
+      <h2>Hébergement</h2>
+      <dl>
+        <dt>Hébergeur</dt><dd>Hostinger International Ltd.</dd>
+        <dt>Adresse</dt><dd>61 Lordou Vironos Street, 6023 Larnaca, Chypre</dd>
+        <dt>Site</dt><dd><a href="https://www.hostinger.fr" target="_blank" rel="noopener">www.hostinger.fr</a></dd>
+      </dl>
+    </article>
+
+    <article class="legal-block reveal">
+      <h2>Conception et réalisation</h2>
+      <p>Site conçu et réalisé par Mimi.</p>
+    </article>
+
+    <article class="legal-block reveal">
+      <h2>Nature des prestations</h2>
+      <p>Les accompagnements proposés (coaching de vie, coaching respiratoire, coaching sportif, apnée, pêche sous-marine, sécurité) sont des prestations de coaching et de formation. Ils ne constituent ni un acte médical, ni une psychothérapie, et ne remplacent pas l’avis d’un médecin ou d’un professionnel de santé.</p>
+      <p>La pratique de l’apnée comporte des risques : elle ne doit jamais se faire seul et suppose l’absence de contre-indication médicale. Les exercices de respiration présentés sur ce site, dont la respiration guidée de la page d’accueil, sont à pratiquer assis ou allongé, hors de l’eau, et à interrompre en cas de malaise.</p>
+    </article>
+
+    <article class="legal-block reveal">
+      <h2>Propriété intellectuelle</h2>
+      <p>L’ensemble du contenu de ce site (textes, photographies, vidéos, mise en page, éléments graphiques) est la propriété de Grégory Ortiz ou est utilisé avec l’autorisation de ses auteurs. Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation écrite préalable est interdite.</p>
+      <p>Les témoignages écrits et vidéo sont publiés avec l’accord des personnes concernées. Les contenus des médias présentés sur la page « Qui suis-je » (vidéos YouTube et podcasts) restent la propriété de leurs éditeurs respectifs.</p>
+    </article>
+
+    <article class="legal-block reveal">
+      <h2>Données personnelles</h2>
+      <p>Ce site ne comporte aucun formulaire et ne collecte aucune donnée personnelle de manière automatique. Si vous contactez Grégory Ortiz par courriel ou par téléphone, les informations que vous transmettez sont utilisées uniquement pour répondre à votre demande et organiser l’accompagnement ; elles ne sont ni vendues ni cédées à des tiers.</p>
+      <p>Conformément à la loi n° 78-17 du 6 janvier 1978 relative à l’informatique, aux fichiers et aux libertés, et, le cas échéant, au règlement européen sur la protection des données (RGPD), vous disposez d’un droit d’accès, de rectification et de suppression des données vous concernant. Pour l’exercer, écrivez à <a href="{MAIL[0]}">{MAIL[1]}</a>.</p>
+      <p>Comme tout hébergeur, Hostinger peut enregistrer des données techniques de connexion (adresse IP, date et heure, pages consultées) à des fins de sécurité et de bon fonctionnement du service.</p>
+    </article>
+
+    <article class="legal-block reveal">
+      <h2>Cookies et services tiers</h2>
+      <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience.</p>
+      <p>Les vidéos YouTube et les podcasts Spotify et Buzzsprout ne sont chargés que si vous cliquez pour les lancer. Ces services peuvent alors déposer leurs propres cookies, selon leurs politiques de confidentialité. Les vidéos YouTube sont intégrées en mode « confidentialité renforcée » (youtube-nocookie.com). Le bouton « Réservez votre journée » de la page Événements mène au site de l’organisateur, Eleuthera Tahiti, qui est seul responsable de ses propres traitements de données.</p>
+    </article>
+
+    <article class="legal-block reveal">
+      <h2>Responsabilité</h2>
+      <p>Les informations publiées sur ce site (tarifs, dates, contenus des accompagnements) sont données à titre indicatif et peuvent être modifiées à tout moment. Grégory Ortiz s’efforce d’en assurer l’exactitude mais ne peut être tenu responsable d’éventuelles erreurs ou omissions, ni du contenu des sites externes vers lesquels renvoient des liens.</p>
+    </article>
+
+    <article class="legal-block reveal">
+      <h2>Droit applicable</h2>
+      <p>Le présent site et ses mentions légales sont soumis au droit applicable en Polynésie française et, à défaut, au droit français.</p>
+    </article>
+  </section>
+''' + CONTACT + footer()
+write('mentions-legales.html', mentions)
 
 print('ok', OUT, 'maquette' if MAQUETTE else 'production')

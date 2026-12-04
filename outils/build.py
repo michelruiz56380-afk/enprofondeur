@@ -870,6 +870,11 @@ evenements = head('Stage d’apnée à Tahiti — Tahiti Freediving Experience',
           <img src="img/evenements/tahiti-freediving-experience.webp" alt="Flyer Tahiti Freediving Experience" width="750" height="1059" loading="lazy">
         </a>
         <span class="flyer-hint">Cliquer pour agrandir</span>
+        <a class="fb-video" href="https://www.facebook.com/share/v/19hrfFANev/" target="_blank" rel="noopener" aria-label="Voir la vidéo du stage sur Facebook (nouvel onglet)">
+          <img src="img/evenements/video-facebook.webp" alt="" loading="lazy">
+          <span class="fb-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+          <span class="fb-label"><b>Ils en parlent en vidéo</b><small>Voir sur Facebook ↗</small></span>
+        </a>
       </div>
       <div class="event-body">
         <p class="eyebrow reveal">Stage d’apnée · Tahiti</p>

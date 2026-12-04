@@ -870,10 +870,9 @@ evenements = head('Stage d’apnée à Tahiti — Tahiti Freediving Experience',
           <img src="img/evenements/tahiti-freediving-experience.webp" alt="Flyer Tahiti Freediving Experience" width="750" height="1059" loading="lazy">
         </a>
         <span class="flyer-hint">Cliquer pour agrandir</span>
-        <a class="fb-video" href="https://www.facebook.com/share/v/19hrfFANev/" target="_blank" rel="noopener" aria-label="Voir la vidéo du stage sur Facebook (nouvel onglet)">
-          <img src="img/evenements/video-facebook.webp" alt="" loading="lazy">
-          <span class="fb-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
-          <span class="fb-label"><b>Ils en parlent en vidéo</b><small>Voir sur Facebook ↗</small></span>
+        <a class="fb-video" href="https://www.facebook.com/share/v/19hrfFANev/" target="_blank" rel="noopener" aria-label="Voir sur Facebook l'émission « Les invités de Radio 1 » avec Grégory Ortiz (nouvel onglet)">
+          <span class="fb-thumb"><img src="img/evenements/video-facebook.webp" alt="Grégory Ortiz invité de Radio 1 Tahiti" loading="lazy"><span class="fb-play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span></span>
+          <span class="fb-label"><svg class="fb-logo" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0866FF" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span><b>Les invités de Radio 1</b><small>Voir la vidéo sur Facebook ↗</small></span></span>
         </a>
       </div>
       <div class="event-body">

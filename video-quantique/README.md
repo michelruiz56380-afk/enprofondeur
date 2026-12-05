@@ -1,54 +1,18 @@
-# Remotion video
+# La physique quantique en 44 secondes
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Vidéo de motion design pédagogique (1920×1080, 30 i/s), faite avec [Remotion](https://www.remotion.dev).
+Projet autonome : il n'est pas mis en ligne avec le site (le script de déploiement ne copie que les pages, `assets` et `img`).
 
-Welcome to your Remotion project!
+- Rendu final : `rendu/physique-quantique.mp4`
+- Voix off : ElevenLabs, voix « Romain », deux prises (`public/voix-A.mp3` utilisée, `public/voix-B.mp3` en réserve)
+- Montage audio (respirations entre chapitres + nappe grave synthétisée) : `./assembler-audio.sh`
+- Scènes : `src/scenes/` ; bornes des scènes calées sur la voix : `CUTS` dans `src/Video.tsx`
+- Polices embarquées (licence OFL) : `public/fonts/`
 
-## Commands
-
-**Install Dependencies**
-
-```console
-npm i --loglevel=error
+```bash
+npm i
+npx remotion studio          # prévisualiser et ajuster
+npx remotion render PhysiqueQuantique rendu/physique-quantique.mp4 --crf=18
 ```
 
-**Start Preview**
-
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Si la voix change : relancer `./assembler-audio.sh` (coupes `CUTS` au milieu des silences), puis recalculer `CUTS` dans `src/Video.tsx`.

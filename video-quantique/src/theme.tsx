@@ -1,21 +1,28 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, random, useCurrentFrame } from "remotion";
-import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
-import { loadFont as loadSerif } from "@remotion/google-fonts/InstrumentSerif";
-import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
+import { continueRender, delayRender, staticFile } from "remotion";
 
-export const sans = loadInter("normal", {
-  weights: ["400", "500", "600"],
-  subsets: ["latin", "latin-ext", "greek"],
-}).fontFamily;
-export const serif = loadSerif("italic", {
-  weights: ["400"],
-  subsets: ["latin", "latin-ext"],
-}).fontFamily;
-export const mono = loadMono("normal", {
-  weights: ["400", "500"],
-  subsets: ["latin", "latin-ext", "greek"],
-}).fontFamily;
+// Polices embarquées (OFL, via @fontsource) : pas de téléchargement au rendu.
+const RANGES: Record<string, string> = {
+  latin: "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+  "latin-ext": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF",
+  greek: "U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF",
+};
+const faces: FontFace[] = [];
+const add = (family: string, file: string, subsets: string[], weights: string[], style = "normal") => {
+  for (const sub of subsets)
+    for (const w of weights)
+      faces.push(new FontFace(family, `url(${staticFile(`fonts/${file}-${sub}-${w}-${style}.woff2`)})`, { weight: w, style, unicodeRange: RANGES[sub] }));
+};
+add("Inter", "inter", ["latin", "latin-ext", "greek"], ["400", "500", "600"]);
+add("Instrument Serif", "instrument-serif", ["latin", "latin-ext"], ["400"], "italic");
+add("JetBrains Mono", "jetbrains-mono", ["latin", "latin-ext", "greek"], ["400", "500"]);
+const handle = delayRender("Chargement des polices");
+Promise.all(faces.map((f) => f.load().then(() => document.fonts.add(f)))).then(() => continueRender(handle));
+
+export const sans = "Inter, sans-serif";
+export const serif = "'Instrument Serif', serif";
+export const mono = "'JetBrains Mono', monospace";
 
 export const C = {
   bg: "#05060A",
@@ -89,7 +96,7 @@ export const Em: React.FC<{ children: React.ReactNode; color?: string }> = ({
   children,
   color = C.cyan,
 }) => (
-  <span style={{ fontFamily: serif, fontWeight: 400, color, fontSize: "1.12em", letterSpacing: 0 }}>
+  <span style={{ fontFamily: serif, fontStyle: "italic", fontWeight: 400, color, fontSize: "1.12em", letterSpacing: 0 }}>
     {children}
   </span>
 );
